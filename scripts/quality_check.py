@@ -27,7 +27,7 @@ STOP_BOILER, WARN_BOILER, BOILER_MIN_PAGES = 60.0, 50.0, 5
 def main_text(page: str) -> str:
     m = re.search(r"<main[^>]*>(.*?)</main>", page, flags=re.S | re.I)
     body = m.group(1) if m else page
-    body = re.sub(r"<script.*?</script>|<style.*?</style>|<svg.*?</svg>", " ", body, flags=re.S | re.I)
+    body = re.sub(r"<script.*?</script>|<style.*?</style>|<svg.*?</svg>|<aside class=\"buy.*?</aside>", " ", body, flags=re.S | re.I)
     return " ".join(html.unescape(re.sub(r"<[^>]+>", " ", body)).split())
 
 

@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import LevelChart from '../../components/LevelChart.astro';
+import Buy from '../../components/Buy.astro';
 import { LAKES, ft, sgn, cls, dLong, dShort, when, levelAnswer, trendSentence, fullSentence, yearSentence, neighbors, lakeUrl, type Lake } from '../../lib/lakes';
 
 export function getStaticPaths() {
@@ -86,6 +87,8 @@ const full = l.pf != null ? 'TWDB' : l.full != null ? 'full' : l.guide != null ?
     <h2>Highest and lowest levels on record</h2>
     <p>TWDB records for {l.name} go back to {l.record.since}. The lowest level in that record is <strong>{ft(l.record.low)} ft</strong> ({dLong(l.record.low_date)}) and the highest is <strong>{ft(l.record.high)} ft</strong> ({dLong(l.record.high_date)}). Today the lake is {ft(l.now - l.record.low)} ft above its record low.{l.capacity ? ` At full conservation pool it holds ${Math.round(l.capacity).toLocaleString('en-US')} acre-feet${l.area ? ` and covers about ${Math.round(l.area).toLocaleString('en-US')} acres` : ''}.` : ''}</p>
   </>}
+
+  <Buy items={[{ q: `${l.name} map`, label: `${l.name} maps` }, { q: 'life jackets adult USCG approved', label: 'Life jackets (USCG approved)' }]} title={`Heading to ${l.name}?`} />
 
   <h2>Is {l.name} full?</h2>
   <p>{full === 'TWDB' && `${l.name} is ${ft(l.pf, 1)}% full by conservation storage, measured against its top of conservation pool at ${ft(l.full)} ft. ${l.vs_full! < 0 ? `It would need to rise ${ft(-l.vs_full!)} ft to be full.` : 'It is at or above that level.'}`}

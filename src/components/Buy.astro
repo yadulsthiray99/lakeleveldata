@@ -1,0 +1,20 @@
+---
+// "Where to buy" box: Amazon search links with this site's Associates tag.
+// Search links (not product links) never go stale; no prices, ratings or Amazon images are shown (Associates rules).
+const TAG = 'lakelevel-20';
+interface Item { q: string; label: string }
+const { items, title = 'Where to buy' } = Astro.props as { items: Item[]; title?: string };
+const url = (q: string) => `https://www.amazon.com/s?k=${encodeURIComponent(q).replace(/%20/g, '+')}&tag=${TAG}`;
+---
+{items.length > 0 && <aside class="buy">
+  <h2>{title}</h2>
+  <ul>{items.map((i) => <li><a href={url(i.q)} rel="sponsored nofollow noopener" target="_blank">{i.label}</a></li>)}</ul>
+  <p class="aff">As an Amazon Associate we earn from qualifying purchases. <a href="/affiliate-disclosure/">Disclosure</a></p>
+</aside>}
+<style>
+  .buy { border: 1px solid rgba(100, 116, 139, .35); border-radius: 10px; padding: 12px 16px; margin: 24px 0; }
+  .buy h2 { margin: 0 0 6px; font-size: 1.05rem; }
+  .buy ul { margin: 0; padding-left: 18px; }
+  .buy li { margin: 4px 0; }
+  .aff { margin: 8px 0 0; font-size: .8rem; opacity: .75; }
+</style>
