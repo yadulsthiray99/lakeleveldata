@@ -1,0 +1,44 @@
+---
+// Supporting page for the Lake Travis pillar (/texas/lake-travis/).
+import Base from '../layouts/Base.astro';
+import { LAKES } from '../lib/lakes';
+const get = (s: string) => (LAKES as any[]).find((l) => l.slug === s);
+const travis = get('lake-travis'), buchanan = get('lake-buchanan');
+const f = (x: number, d = 1) => x.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
+const ROWS: [string, string, any][] = [
+  ['Lake Buchanan', 'Water-supply reservoir: level rises and falls', buchanan],
+  ['Inks Lake', 'Constant level (pass-through)', null],
+  ['Lake LBJ', 'Constant level (pass-through)', null],
+  ['Lake Marble Falls', 'Constant level (pass-through)', null],
+  ['Lake Travis', 'Water-supply and flood-control reservoir: level rises and falls', travis],
+  ['Lake Austin', 'Constant level (pass-through)', null],
+];
+const faq: [string, string][] = [
+  ['What lakes in Texas have constant water levels?', 'On the Highland Lakes chain, Inks Lake, Lake LBJ, Lake Marble Falls and Lake Austin are kept at nearly constant levels because water passes through them. Lake Buchanan and Lake Travis are the storage reservoirs whose levels change.'],
+  ['Who manages the Highland Lakes?', 'The Lower Colorado River Authority (LCRA) operates the six dams. During floods, releases from Mansfield Dam (Lake Travis) follow U.S. Army Corps of Engineers instructions.'],
+  ['What does "combined storage" mean?', 'Lake Buchanan and Lake Travis together are the water supply for Austin and much of central Texas. LCRA reports their combined storage as a percentage of capacity, and drought rules for water customers are based on it.'],
+];
+const schema = [{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }];
+---
+<Base schema={schema} title="Highland Lakes Texas: Which Lake Levels Change and Why | LakeLevelData"
+      description="The six Highland Lakes on the Colorado River of Texas: only Lake Buchanan and Lake Travis rise and fall; Inks, LBJ, Marble Falls and Lake Austin stay nearly constant. Today's Travis and Buchanan levels.">
+  <p class="crumbs"><a href="/">Home</a> › <a href="/texas/">Texas</a> › Highland Lakes</p>
+  <h1>Highland Lakes levels explained</h1>
+  <p class="answer">The Highland Lakes are six reservoirs on the Colorado River of Texas, northwest of Austin. <strong>Only Lake Buchanan and Lake Travis change level</strong>: they store the region's water supply. Inks Lake, Lake LBJ, Lake Marble Falls and Lake Austin are kept nearly constant.{travis && <> Today <a href="/texas/lake-travis/">Lake Travis is at {f(travis.now, 2)} ft</a> ({f(travis.pf, 1)}% full).</>}</p>
+
+  <h2>The six lakes, upstream to downstream</h2>
+  <table>
+    <tr><th>Lake</th><th>Type</th><th class="num">Level today</th><th class="num">% full</th></tr>
+    {ROWS.map(([n, t, l]) => <tr><td>{l ? <a href={`/${l.state_slug}/${l.slug}/`}>{n}</a> : n}</td><td>{t}</td><td class="num">{l ? `${f(l.now, 2)} ft` : '—'}</td><td class="num">{l?.pf != null ? `${f(l.pf, 1)}%` : '—'}</td></tr>)}
+  </table>
+
+  <h2>Why some lakes stay level</h2>
+  <p>Inks, LBJ, Marble Falls and Lake Austin are small lakes behind dams built mainly for hydropower and recreation. Water released from Lake Buchanan flows through them, and LCRA keeps them within a foot or two of their normal levels except during floods or planned drawdowns (for example winter drawdowns to let lakeside owners repair docks and to control invasive plants).</p>
+
+  <h2>Why Lake Travis swings so much</h2>
+  <p>Lake Travis is the largest of the six and the only one built for flood control. Above its full level of 681 ft, it stores floodwater that LCRA then releases through Mansfield Dam. In drought it can fall many tens of feet because it supplies water to Austin and downstream users while evaporation continues. See the full history on the <a href="/texas/lake-travis/">Lake Travis water level</a> page.</p>
+
+  <h2>Questions</h2>
+  {faq.map(([q, a]) => <><h3>{q}</h3><p>{a}</p></>)}
+  <p><a href="/texas/">All Texas lake levels</a> · <a href="/what-is-full-pool/">What is full pool?</a></p>
+</Base>

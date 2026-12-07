@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import LevelChart from '../../components/LevelChart.astro';
 import Buy from '../../components/Buy.astro';
+import { GUIDES } from '../../lib/guides.mjs';
 import { LAKES, ft, sgn, cls, dLong, dShort, when, levelAnswer, trendSentence, fullSentence, yearSentence, neighbors, lakeUrl, type Lake } from '../../lib/lakes';
 
 export function getStaticPaths() {
@@ -12,6 +13,7 @@ const url = new URL(lakeUrl(l), Astro.site).href;
 const title = `${l.name} Water Level Today: ${ft(l.now)} ft${l.pf != null ? ` (${ft(l.pf, 0)}% Full)` : ''} | LakeLevelData`;
 const description = levelAnswer(l).slice(0, 158);
 const near = neighbors(l);
+const guide = GUIDES[l.slug]?.(l) ?? [];
 const est = l.pf != null || l.vs_full != null || l.vs_guide != null;
 const schema = [
   { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
@@ -95,6 +97,8 @@ const full = l.pf != null ? 'TWDB' : l.full != null ? 'full' : l.guide != null ?
   {full === 'full' && `${l.full_src} for ${l.name} is ${ft(l.full)} ft. ${l.vs_full! < 0 ? `The lake is ${ft(-l.vs_full!)} ft short of that today.` : `The lake is ${ft(l.vs_full!)} ft above it today.`}`}
   {full === 'guide' && `The Corps of Engineers manages ${l.name} to a seasonal guide curve rather than one fixed full level. Today's target is ${ft(l.guide)} ft and the lake is ${ft(Math.abs(l.vs_guide!))} ft ${l.vs_guide! < 0 ? 'below' : 'above'} it.`}
   {full === null && `${l.agency} does not publish a full-pool figure in this data feed, so compare today's ${ft(l.now)} ft with the 12-month range above (${ft(l.lo12.value)} to ${ft(l.hi12.value)} ft) and with past years.`}</p>
+
+  {guide.map((g: any) => <><h2 id={g.id}>{g.h}</h2><Fragment set:html={g.html} /></>)}
 
   <h2>Is {l.name} rising or falling?</h2>
   <p>{trendSentence(l) || 'Not enough recent readings to say.'} {l.ch1 != null && `In the latest day it moved ${sgn(l.ch1)}.`}</p>

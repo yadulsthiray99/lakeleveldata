@@ -1,0 +1,53 @@
+---
+// Supporting page for the Lake Mead pillar (/nevada/lake-mead/).
+import Base from '../layouts/Base.astro';
+import { LAKES } from '../lib/lakes';
+const mead = (LAKES as any[]).find((l) => l.slug === 'lake-mead');
+const powell = (LAKES as any[]).find((l) => l.slug === 'lake-powell');
+const f = (x: number, d = 1) => x.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
+const TIERS: [number, string, string][] = [
+  [1090, 'DCP contributions begin', 'Arizona and Nevada start leaving part of their water in Lake Mead.'],
+  [1075, 'Tier 1 shortage', 'Arizona, Nevada and Mexico receive less Colorado River water.'],
+  [1050, 'Tier 2a shortage', 'Larger cuts.'],
+  [1045, 'Tier 2b shortage', 'Larger cuts; California starts contributing under the DCP.'],
+  [1025, 'Tier 3 shortage', 'The largest scheduled cuts.'],
+];
+const faq: [string, string][] = [
+  ['What level is a Tier 1 shortage at Lake Mead?', 'A Tier 1 shortage is declared when Reclamation projects that Lake Mead will be at or below 1,075 ft on 1 January of the next year (and above 1,050 ft).'],
+  ['When is the shortage tier decided?', 'Each August, from the projection for 1 January in Reclamation\'s August 24-Month Study. The tier then applies for the whole next calendar year.'],
+  ['What is dead pool at Lake Mead?', 'About 895 ft. Below that, water can no longer flow out of Hoover Dam by gravity. Hydropower stops earlier, at the minimum power pool of about 950 ft.'],
+  ['Does California get cut in a shortage?', 'Under the 2007 guidelines California has senior rights and is not cut in Tiers 1 to 3, but under the 2019 Drought Contingency Plan it agreed to leave water in Lake Mead once the lake is projected at or below 1,045 ft.'],
+];
+const schema = [{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }];
+---
+<Base schema={schema} title="Colorado River Shortage Levels: Lake Mead Tiers Explained | LakeLevelData"
+      description="How Lake Mead's elevation sets Colorado River shortage tiers: 1,075 ft Tier 1, 1,050 Tier 2a, 1,045 Tier 2b, 1,025 Tier 3, with today's Lake Mead level and how close it is to each.">
+  <p class="crumbs"><a href="/">Home</a> › <a href="/nevada/lake-mead/">Lake Mead</a> › Shortage levels</p>
+  <h1>Colorado River shortage levels explained</h1>
+  <p class="answer">The Colorado River's Lower Basin shortage tiers are set by <strong>Lake Mead's projected 1 January elevation</strong>: 1,075 ft or below is a Tier 1 shortage, 1,050 ft Tier 2a, 1,045 ft Tier 2b and 1,025 ft Tier 3. {mead && <>Today <a href="/nevada/lake-mead/">Lake Mead is at {f(mead.now, 2)} ft</a>.</>}</p>
+
+  <h2>The tiers and today's level</h2>
+  <table>
+    <tr><th class="num">Elevation (ft)</th><th>Tier</th><th>Effect</th>{mead && <th class="num">Lake Mead today</th>}</tr>
+    {TIERS.map(([e, n, w]) => <tr><td class="num">{f(e, 0)}</td><td>{n}</td><td>{w}</td>{mead && <td class={`num ${mead.now >= e ? 'up' : 'down'}`}>{mead.now >= e ? `${f(mead.now - e)} ft above` : `${f(e - mead.now)} ft below`}</td>}</tr>)}
+  </table>
+  <p>Below the tiers are two physical limits: the <strong>minimum power pool</strong> (about 950 ft), below which Hoover Dam cannot generate power, and <strong>dead pool</strong> (about 895 ft), below which water cannot leave the dam by gravity. Full pool is 1,229 ft.</p>
+
+  <h2>How a tier is decided</h2>
+  <ol>
+    <li>Every month Reclamation publishes a 24-Month Study projecting Lake Mead and Lake Powell levels.</li>
+    <li>The <strong>August</strong> study's projection for 1 January sets the tier for the following calendar year.</li>
+    <li>The cuts then apply to Arizona, Nevada and Mexico (and California's voluntary contributions under the Drought Contingency Plan), whatever the lake does day to day during that year.</li>
+  </ol>
+  <p>So a single day's reading, like the one on our Lake Mead page, tells you how close the lake is to a threshold, but the official tier only changes once a year.</p>
+
+  <h2>Lake Powell's role</h2>
+  <p>Lake Mead is fed by releases from Lake Powell through Glen Canyon Dam, about 300 river miles upstream. The amount released each year also depends on Powell's elevation, so the two reservoirs rise and fall together. {powell && <>Today <a href="/arizona/lake-powell/">Lake Powell is at {f(powell.now, 1)} ft</a>, {f(3700 - powell.now, 1)} ft below its full pool of 3,700 ft.</>}</p>
+
+  <h2>After 2026</h2>
+  <p>The 2007 Interim Guidelines and the 2019 Drought Contingency Plan expire at the end of 2026. The seven basin states, tribes, Mexico and the federal government are negotiating new operating rules, so the elevations in the table above may change. We will update this page when the new rules are adopted.</p>
+
+  <h2>Questions</h2>
+  {faq.map(([q, a]) => <><h3>{q}</h3><p>{a}</p></>)}
+  <p><a href="/nevada/lake-mead/">Lake Mead water level today</a> · <a href="/what-is-full-pool/">What is full pool?</a> · <a href="/how-lake-levels-are-measured/">How lake levels are measured</a></p>
+</Base>
