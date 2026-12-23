@@ -20,7 +20,7 @@ const schema = [{ '@context': 'https://schema.org', '@type': 'BreadcrumbList', i
 <Base title={title} description={`Current water levels for ${ls.length} ${s.name} lakes and reservoirs from official gauges: today's elevation, 7-day change${statePf != null ? ' and percent full' : ''}.`} schema={schema}>
   <p class="crumbs"><a href="/">Lake levels</a> › {s.name}</p>
   <h1>{s.name} lake levels today</h1>
-  <p class="answer">{statePf != null && <>The {withPf.length} {s.name} reservoirs listed here are <strong>{ft(statePf, 1)}% full</strong> combined (weighted by capacity). </>}
+  <p class="answer">{statePf != null && <>The {`${withPf.length} ${s.name}`} reservoirs listed here are <strong>{ft(statePf, 1)}% full</strong> combined (weighted by capacity). </>}
     Over the past week {rising.length} {isAre(rising.length)} rising, {falling.length} {isAre(falling.length)} falling and {steady} {isAre(steady)} steady.
     {big && big.ch7 != null && Math.abs(big.ch7) >= 0.1 && <> The biggest weekly move is at <a href={lakeUrl(big)}>{big.name}</a> ({sgn(big.ch7)}).</>}</p>
   {lowest && fullest && lowest !== fullest && <p>Lowest by storage: <a href={lakeUrl(lowest)}>{lowest.name}</a> at {ft(lowest.pf, 1)}% full. Fullest: <a href={lakeUrl(fullest)}>{fullest.name}</a> at {ft(fullest.pf, 1)}%.</p>}
