@@ -103,7 +103,7 @@ def build(l):
     years = {}
     for k in keys:
         years.setdefault(k[:4], []).append((daily[k], k))
-    yearly = [{"year": y, "low": min(v)[0], "low_date": min(v)[1], "high": max(v)[0], "high_date": max(v)[1],
+    yearly = [{"year": y, "low": min(v)[0], "low_date": min(v)[1], "high": max(v)[0], "high_date": max(v, key=lambda x: x[0])[1],
                "avg": r2(sum(x[0] for x in v) / len(v)), "days": len(v)} for y, v in sorted(years.items(), reverse=True)]
 
     ch1, _ = change(1); ch7, _ = change(7); ch30, _ = change(30); ch365, k365 = change(365)
