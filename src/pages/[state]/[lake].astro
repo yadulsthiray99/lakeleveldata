@@ -54,6 +54,8 @@ const full = l.pf != null ? 'TWDB' : l.full != null ? 'full' : l.guide != null ?
     <div class="stat"><span>vs 1 year ago</span><b class={cls(l.ch365)}>{sgn(l.ch365)}</b></div>
   </div>
 
+  {guide.filter((g: any) => g.id === 'ramps').map((g: any) => <><h2 id={g.id}>{g.h}</h2><Fragment set:html={g.html} /></>)}
+
   <h2>{l.name} level over the last 12 months</h2>
   <LevelChart lake={l} />
   <p>12-month low: <strong>{ft(l.lo12.value)} ft</strong> ({dLong(l.lo12.date)}). High: <strong>{ft(l.hi12.value)} ft</strong> ({dLong(l.hi12.date)}). Swing: {ft(l.hi12.value - l.lo12.value)} ft.</p>
@@ -98,7 +100,7 @@ const full = l.pf != null ? 'TWDB' : l.full != null ? 'full' : l.guide != null ?
   {full === 'guide' && `The Corps of Engineers manages ${l.name} to a seasonal guide curve rather than one fixed full level. Today's target is ${ft(l.guide)} ft and the lake is ${ft(Math.abs(l.vs_guide!))} ft ${l.vs_guide! < 0 ? 'below' : 'above'} it.`}
   {full === null && `${l.agency} does not publish a full-pool figure in this data feed, so compare today's ${ft(l.now)} ft with the 12-month range above (${ft(l.lo12.value)} to ${ft(l.hi12.value)} ft) and with past years.`}</p>
 
-  {guide.map((g: any) => <><h2 id={g.id}>{g.h}</h2><Fragment set:html={g.html} /></>)}
+  {guide.filter((g: any) => g.id !== 'ramps').map((g: any) => <><h2 id={g.id}>{g.h}</h2><Fragment set:html={g.html} /></>)}
 
   <h2>Is {l.name} rising or falling?</h2>
   <p>{trendSentence(l) || 'Not enough recent readings to say.'} {l.ch1 != null && `In the latest day it moved ${sgn(l.ch1)}.`}</p>
